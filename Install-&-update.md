@@ -40,8 +40,25 @@ PacletInstall[path,IgnoreVersion->True]
 
 path是带文件名的完整路径, 比如 `C:\Users\AppData\Roaming\Mathematica\Applications\ZhihuLink-0.1.5.paclet`
 
-### 初始化文件夹
+得是字符型, 如果你是复制路径名的话最后是这样的.
 
-初次安装的话
+```Mathematica
+PacletInstall[
+    "C:\\Users\\AppData\\Roaming\\Mathematica\\Applications\\ZhihuLink-0.1.5.paclet",
+    IgnoreVersion->True
+]
+```
+
+## 开发者安装
+
+如果有的话, 卸载掉你所有残留的老版本.
+
+```Mathematica
+PacletUninstall/@PacletFind["ZhihuLink"]
+```
+
+然后你就可以直接 `git clone` 到任意`$Path`路径下.
+
+### 初始化文件夹
 
 `FileNameJoin[{$UserBaseDirectory,"ApplicationData"}]` 下创建 ZhihuLink 文件夹, 然后手动创建 stats,user,follow,post 等分文件夹, 如果其他路径报错也得手动修.
